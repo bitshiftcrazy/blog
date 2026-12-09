@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" type="text/css" href="../../css/style.css">
+<title>Ugly Sweater: A Festive Byte of Core Rope Memory</title>
+</head>
+<body class="page-post"><input type="checkbox" class="theme-switch" id="theme-switch"/>
+<div id="page"><div><nav class="navbar"><a href="../../index.html"> home </a><a href="../../archive.html"> stuff </a><a href="../../about.html"> about </a><a href="#"> <label for="theme-switch" class="switch-label"></label></a></nav><div id="content"><h1>Ugly Sweater: A Festive Byte of Core Rope Memory</h1><div class="tldr">Ugly Sweater is a piece of 8-bit core rope memory cosplaying as, well, an ugly Christmas sweater. To live up to its sweater-ness, the PCB doubles as a miniature weaving loom. Inspired by the memory of the Apollo Guidance Computer, this project is dedicated to the women who wove the way to the Moon.
+It's fully hand-solderable (and weavable), meant as a fun and crafty, simplified version of core rope memory (we will not weave 192 sense wires...), doesn't require a microcontroller or firmware and can be built in an afternoon.
+</div>
+
+<p>Detailed assembly instructions and the hardware files can be found on <a href="https://github.com/bitshiftcrazy/ugly_sweater">GitHub</a>.
+</p>
+
+<p>There's also a little retro-inspired <a href="https://github.com/bitshiftcrazy/ugly_sweater/blob/main/ugly_sweater_manual.pdf">manual</a>.
+</p>
+
+<p>Imho the sweater is buildable for soldering beginners, with some patience.
+A little experience helps tho.
+</p>
+
+<figure style="margin: 2em auto; text-align: center;">
+  <a href="../../assets/sweater_outdoor1.jpg" target="_blank" rel="noopener noreferrer">
+    <img src="../../assets/sweater_outdoor1.jpg"
+         alt="The finished Ugly Sweater with eight glowing LEDs held up in a frosty winter forest"
+         title="The finished Ugly Sweater with eight glowing LEDs held up in a frosty winter forest"
+         style="display: block; width: 100%; max-width: 1000px; height: auto; margin: 0 auto;">
+  </a>
+  <figcaption><span class="figure-number">Figure 1: </span>A festive byte of core rope memory.</figcaption>
+</figure>
+<h2>'Twas the byte before Christmas: why this sweater exists</h2><p>As usual, the rambly part in advance, you can  <a href="#history"> skip to the history section</a> or right to the  <a href="#tech"> technical section</a>
+</p>
+
+<p>There are quite a few threads that led me to this project and that I'm trying to untangle here (and yes, the bad textile puns will stay with us for the rest of the article).
+</p>
+
+<p>First, I wanted to explore a piece of computing history that's particularly dear to me, especially because it's so deeply interwoven with the history of women in computing. After all, women have shaped the history of computing from the beginning, even though history books often tell a different story.
+</p>
+
+<p>But I also have been wanting to make something I could gift to the subset of my friends and family who are nerdy but not DnD-nerdy for quite a while. Ideally something that could be assembled at home without the need to set up a mini-assembly line on the floor of one's hobby room (not thinking of anyone in particular here). And that contains crafting as well as soldering.
+</p>
+
+<p>If you thought I'd spare you the paragraph on Christmas magic, think again: where I grew up, winter was historically the time for crafts such as knitting, spinning, embroidery and weaving. There's a <a href="https://www.br.de/br-fernsehen/sendungen/zwischen-spessart-und-karwendel/lichtstuben-100.html">winter tradition called "Lichtstube" or "Rockenstube"</a> where unmarried women and girls met for the dark winter evenings to do crafts together, often  men or boys would join as well to play music (and often it was used for "anbandeln", roughly translated "on-ribboning", a thematically fitting word for flirting ;)).
+</p>
+
+<figure style="max-width: 74ch; margin: 2rem auto;">
+  <div style="display: flex; max-width: 650px; margin: 0 auto;
+              gap: 8px; align-items: flex-start;">
+    <a href="../../assets/sweater_Das_festliche_Jahr_img397_Spinnstube.jpg"
+       target="_blank" rel="noopener noreferrer"
+       style="flex: 1; min-width: 0;">
+      <img src="../../assets/sweater_Das_festliche_Jahr_img397_Spinnstube.jpg"
+           alt="A historical illustration of a Rockenstube."
+           loading="lazy"
+           style="display: block; width: 100%; height: auto;">
+    </a>
+    </div>
+  <figcaption><span class="figure-number">Figure 2: </span>A historical illustration of a Rockenstube from <i>Das festliche Jahr</i> (1863). Source: <a href="https://commons.wikimedia.org/wiki/File:Das_festliche_Jahr_img397_Spinnstube.jpg">Wikimedia Commons</a> (public domain).</figcaption>
+</figure>
+
+<p>And I mean, "in the old days", it was common up to the 60s in some regions approximately, it'd be kind of a stretch to claim most people nowadays are textile crafting under candlelight in rural Bavaria (they're conservative, sure, just not really in a cozy way).
+But it's a lovely thought: the world slows down a little as the days get shorter, humans retreat to their homes and spend the long, dark evenings lovingly cursing some type of needlework. So why not build a little piece of soft hardware for those cozy winter nights?
+</p>
+
+<p>And lastly, as we all know, the holidays are the time to appreciate memories such as RAM, ROM and probably also registers and flash. No, not really. But this particular ball of thread that led to this sweater is rather hard to keep sorted. My last point is simple tho: usually, unless a certain CEO muses about how individuals shouldn't own RAM (slightly exaggeratedly put), we don't think about memory more deeply than "having it is nice, being out of it not so much". But when you spend a whole evening weaving a mere eight bits of memory by hand, it gives you this magically humbling feeling and that warm glow of admiration for days long past. And that is kinda Christmas-y, I guess.
+</p>
+<h2>Thread-safe memory: what even is core rope memory</h2><p>Simply put, core rope memory is a close cousin of the more commonly known magnetic core memory. You have largely the same ingredients: wire and magnetic cores (or donuts for the rest of the article).
+</p>
+
+<p>But core rope memory doesn't store the information in the magnetic cores themselves, but in the way a core is wired. Conventional magnetic core memory, however, encodes information in the direction of magnetisation of one core. In core rope memory, a 0 or a 1 is achieved by either routing wires through or around a core. This means the pattern of wires physically represents the information stored in that memory.
+This also means that core rope memory is ROM (read-only memory), even though our little sweater doesn't take the "read-only" part quite as seriously.
+To summarise, it's quite literally soft hardware, hardware manifesting software, soft-ware, or whatever you want to call this craft of programming.
+</p>
+
+<p>One of the most famous implementations of core rope memory is probably the Apollo Guidance Computer.
+</p>
+
+<figure style="max-width: 74ch; margin: 2rem auto;">
+  <div style="display: flex; max-width: 650px; margin: 0 auto;
+              gap: 8px; align-items: flex-start;">
+    <a href="../../assets/sweater_magnetic_core.jpg"
+       target="_blank" rel="noopener noreferrer"
+       style="flex: 1; min-width: 0;">
+      <img src="../../assets/sweater_magnetic_core.jpg"
+           alt="A historical magnetic core memory plane held in a hand, showing a fine grid of wired cores"
+           loading="lazy"
+           style="display: block; width: 100%; height: auto;">
+    </a>
+    <a href="../../assets/sweater_agc_rope.jpg"
+       target="_blank" rel="noopener noreferrer"
+       style="flex: 1; min-width: 0;">
+      <img src="../../assets/sweater_agc_rope.jpg"
+           alt="Apollo Guidance Computer core rope memory module with densely wired magnetic cores"
+           loading="lazy"
+           style="display: block; width: 100%; height: auto;">
+    </a>
+  </div>
+  <figcaption><span class="figure-number">Figure 3: </span> My resident magnetic core memory from my collection (left) and Apollo Guidance Computer core rope memory (right). Right image: NASA, via <a href="https://commons.wikimedia.org/wiki/File:Agc_rope.jpg">Wikimedia Commons</a> (public domain in the US).</figcaption>
+</figure>
+
+<p>There are different ways to accomplish this and to read the weave into ones and zeroes, some quite sophisticated and others (like the sweater) rather simple. But we get to this after a little dive into computing history.
+</p>
+
+<a id="history"></a>
+<h2>The ghosts of computing past: a little trip down memory lane</h2><p>Be patient with me for the next two sections, I'm not a historian or social scientist. I just delightfully deep-dived into quite a few rabbit holes for this, so follow this thread:
+</p>
+
+<p>When you look up core rope memory on Wikipedia, the article is disappointingly brief. But luckily for us, this is only the tip of the thread.
+Following this thread to its beginning leads us to the 40s and early 50s, and not to computing or space travel at all.
+In 1950, Thomas L. Dimond of Bell Telephone Laboratories <a href="https://patents.google.com/patent/US2614176A/en">filed a patent for an electronic induction number group translator</a>.
+It was originally developed for telephone switching systems and used magnetic cores and the routing of wires to encode information, as described in his <a href="https://device.report/m/f42dc6f2f6ac202ddf6580203b1f4ddbeac07c50bea4096741feed1b46db306e.pdf#page=14">1951 article on the No. 5 crossbar AMA translator</a>.
+A little fun fact: it was driving me insane that the concept was sometimes referred to as "Dimond ring" in sources, and as "Diamond ring" in other sources.
+But luckily I discovered a little footnote in <a href="https://www.worldradiohistory.com/Archive-Bell-System-Technical-Journal/50s/Bell-1951c.o.pdf#page=113">The Bell System Technical Journal from July 1951 (p. 605, footnote 6)</a> explaining that the pun was indeed intended:
+</p>
+
+<pre><code class="nil">It is interesting to note that the coding schemes
+of Fig. 6 and 7 were both proposed
+by Mr. T. L. Dimond of the Bell
+Telephone Laboratories. The arrangement of Fig. 7
+is often referred to as the "Dimond ring" translator.
+This pun is one of the rare exceptions
+to dullness in switching nomenclature.
+</code></pre>
+
+<p>(I'm also very glad I'm carrying the tradition of bad engineering puns onward here.)
+</p>
+
+<p>This footnote also refers to an earlier implementation of a similar principle, <a href="https://patents.google.com/patent/US2265844A/en">patented by Franklin A. Korn in 1941</a>.
+</p>
+
+<p>Dimond's early implementation of wired information storage also seems to be the basis for the technique of most hobby projects these days (the sweater included).
+Now, I didn't do extensive research on each and every hobbyist's core rope memory escapades out there, of course. But from what I see popping up around the web occasionally (meaning based on anecdotal evidence and "trust me bro" alone), this seems to be a popular approach. And we see why this would make a lot of sense imho when we look at Apollo's implementation of core rope memory.
+</p>
+
+<p>There were some other implementations of our dear stringy ROM during the 50s and 60s. For example, the <a href="https://www.ibiblio.org/apollo/Documents/R-498_Braid_Transformer_Memory.pdf">1965 Braid Transformer Memory</a> (I love this name and it surely would make a great sweater, too).
+</p>
+
+<figure style="margin: 2em auto; text-align: center;">
+  <a href="../../assets/sweater_braid_memory.png" target="_blank" rel="noopener noreferrer">
+    <img src="../../assets/sweater_braid_memory.png"
+         alt="Excerpt from MIT report R-498 showing a 1000-wire braid and its original description"
+         loading="lazy"
+         style="display: block; width: 100%; max-width: 650px; height: auto; margin: 0 auto;">
+  </a>
+  <figcaption><span class="figure-number">Figure 4: </span>A 1000-wire braid. Source: R. L. Alonso and W. H. Aldrich, <a href="https://www.ibiblio.org/apollo/Documents/R-498_Braid_Transformer_Memory.pdf">The Braid Transformer Memory</a>, MIT Instrumentation Laboratory, R-498 (1965), Fig. 1-3.</figcaption>
+</figure>
+
+<p>And the computer design for a <a href="https://gwern.net/doc/technology/2002-battin.pdf#page=2">proposed Mars probe from MIT</a> that never actually flew, but nevertheless carried its technology over to our next, quite famous historical knot.
+</p>
+
+<p>But as mentioned before, probably the most commonly known (and also the most iconic) implementation of core rope memory was for the Apollo Guidance Computer (AGC).
+Core rope memory in itself should light all your nerdy wirings on fire already, but with the AGC, things get really mind-blowing:
+As you may have guessed, a computer intended for space travel comes with a few special requirements. And it certainly helps when the memory that flies you to the Moon is reliable, compact and lightweight. And compared to other memory technologies at the time, core rope memory had very good storage density, literally: approximately 11.4 MB per cubic metre (including parity bits and supporting electronics), according to <a href="https://www.ibiblio.org/apollo/Documents/R-700.pdf#page=108">MIT's final report on the Apollo computer subsystem from 1972</a>. This was achieved by the fact that a single core in core rope memory can be used to store multiple bits, whereas in magnetic core memory it's one core per bit.
+</p>
+
+<p>The Block II AGC featured both magnetic core memory and core rope memory, with <a href="https://www.nasa.gov/wp-content/uploads/static/history/computers/Ch2-5.html">2048 words of erasable magnetic core memory and 36864 (!!) words of fixed core rope memory</a>. Given the word length of 16 bits, including one parity bit, that makes 589824 physically woven (!!!) bits of fixed memory.
+192 sense wires were routed through or around each core, and once you've tried to wind your own core, you really get to appreciate this number.
+And that's also one of the reasons (apart from the more complex readout) why I think most hobbyist projects take the "wind around core, one wire through or around it" approach instead of this one. It's really quite some work (there are hobby projects that do exactly what NASA did tho; I salute your fine motor skills!). I may totally be projecting here tho, because I certainly looked at the amount of spaghetti-ness in that implementation and decided to absolutely fucking not (this, and some other reasons like more complicated read-out).
+</p>
+
+<p>This also leads to the next important consideration: core rope memory is read-only. There's no "just quickly change a few things and recompile". According to <a href="https://gwern.net/doc/technology/2002-battin.pdf#page=3">Richard Battin, one of the engineers responsible for the AGC's software</a>, it took about six weeks to manufacture the memory. And of course it had to be ready months before a mission to have sufficient time for testing; you could say that every bug in read-only memory that's supposed to get humans to the Moon is rather critical.
+Also a very nice early example of a freeze period: Battin even mused that a two-month period when no changes were permitted improved engineering because people had to think in advance (paraphrased). And having to weave memory would certainly put an end to feature creep, let's face it (or not, AGC is actually a good example that not even this would stop the creep...).
+</p>
+
+<p>With all of this considered, it's needless to say that one of the most fascinating aspects of this memory technology is the crafts(wo)manship and labour that went into its manufacture, the weaving itself.
+</p>
+<h2>The women who wove the way to the Moon</h2><p>As mentioned in the beginning, the Ugly Sweater is dedicated to the women who, quite literally, wove the way to the Moon.
+</p>
+
+<p>For context: computing history, from its very beginning, has always been shaped and driven by women, their labour, their expertise and their skill.
+However, history books often tell a very different story, and women's contributions are often minimised. There are many examples of this: take <a href="https://www.womenshistory.org/articles/women-and-computing">the women who programmed ENIAC</a>, the <a href="https://www.jpl.nasa.gov/edu/resources/teachable-moment/when-computers-were-human/">NASA computers</a> (when computer was still a job title held by many women at NASA who did the complex calculations), and software leaders, computer scientists, mathematicians, engineers and inventors throughout history like Grace Hopper, Katherine Johnson, Margaret Hamilton, Radia Perlman, Mary Jackson, Hedy Lamarr (and many, many more), without whom the world as we know it would look quite different.
+</p>
+
+<figure style="max-width: 74ch; margin: 2rem auto;">
+  <div style="display: flex; max-width: 800px; margin: 0 auto;
+              gap: 8px; align-items: flex-start;">
+    <a href="../../assets/sweater_Two_women_operating_ENIAC_(full_resolution).jpg"
+       target="_blank" rel="noopener noreferrer"
+       style="flex: 1; min-width: 0;">
+      <img src="../../assets/sweater_Two_women_operating_ENIAC_(full_resolution).jpg"
+           alt="Two women working at the panels of ENIAC"
+           loading="lazy"
+           style="display: block; width: 100%; height: auto;">
+    </a>
+    <a href="../../assets/330574main_E49-0053_full.webp"
+       target="_blank" rel="noopener noreferrer"
+       style="flex: 1; min-width: 0;">
+      <img src="../../assets/330574main_E49-0053_full.webp"
+           alt="Human computers working at desks at the NACA High-Speed Flight Research Station"
+           loading="lazy"
+           style="display: block; width: 100%; height: auto;">
+    </a>
+  </div>
+  <figcaption><span class="figure-number">Figure 5: </span>Women working with ENIAC, 1946 (left), and human computers at NACA, 1949 (right). Sources: US Army, via <a href="https://commons.wikimedia.org/wiki/File:Two_women_operating_ENIAC_(full_resolution).jpg">Wikimedia Commons</a>; <a href="https://www.nasa.gov/image-article/dryden-people-12/">NASA, E49-0053</a>.</figcaption>
+</figure>
+
+<figure style="margin: 2em auto; text-align: center;">
+  <a href="../../assets/sweater_Women_holding_parts_of_the_first_four_Army_computers.jpg" target="_blank" rel="noopener noreferrer">
+    <img src="../../assets/sweater_Women_holding_parts_of_the_first_four_Army_computers.jpg"
+         alt="Four women holding components from four generations of Army computers"
+         loading="lazy"
+         style="display: block; width: 100%; max-width: 650px; height: auto; margin: 0 auto;">
+  </a>
+  <figcaption><span class="figure-number">Figure 6: </span>Four generations of computer hardware, 1962. US Army photograph, via <a href="https://commons.wikimedia.org/wiki/File:Women_holding_parts_of_the_first_four_Army_computers.jpg">Wikimedia Commons</a> (public domain in the US).</figcaption>
+</figure>
+
+<p>And just as it's often forgotten (or rather not mentioned at all) how crucial women's contributions were to technology, it's also often forgotten how interwoven computing and textile crafts are:
+even Ada Lovelace herself, often considered the first computer programmer, <a href="https://acmweurope.acm.org/ada-lovelace/">wrote in 1843</a> that the Analytical Engine "weaves algebraical patterns just as the Jacquard-loom weaves flowers and leaves".
+In fact, you can trace some of the origins of computing and programming back to early looms (as early as 1725, for instance, when <a href="https://collection.sciencemuseumgroup.org.uk/objects/co44927/model-of-falcons-loom-looms">Basile Bouchon controlled a loom with perforated paper</a>).
+</p>
+
+<figure style="margin: 2em auto; text-align: center;">
+  <a href="../../assets/sweater_Woven_Portrait_(France),_mid-19th_century_(CH_18445621).jpg" target="_blank" rel="noopener noreferrer">
+    <img src="../../assets/sweater_Woven_Portrait_(France),_mid-19th_century_(CH_18445621).jpg"
+         alt="Woven silk portrait of Jacquard above a depiction of a loom"
+         loading="lazy"
+         style="display: block; width: 100%; max-width: 400px; height: auto; margin: 0 auto;">
+  </a>
+  <figcaption><span class="figure-number">Figure 7: </span>A woven portrait of Jacquard, not a print. Michel-Marie Carquillat, mid-19th century. Source: Cooper Hewitt, Smithsonian Design Museum, via <a href="https://commons.wikimedia.org/wiki/File:Woven_Portrait_(France),_mid-19th_century_(CH_18445621).jpg">Wikimedia Commons</a> (public domain).</figcaption>
+</figure>
+
+<p>That much as a little historical base, now back to our actual main characters:
+</p>
+
+<p>The artisans who wove the memory that transported humans to the Moon were predominantly women, including <a href="https://depts.washington.edu/tatlab/files/Rosner_Shorey_MacGuffin.pdf">women of colour</a>. Some sources say that some engineers at the time referred to core rope memory as LOL memory, "Little Old Lady" memory, because of the women at Raytheon who manufactured it. It's unclear how widespread this term was tho.
+</p>
+
+<p>And unfortunately, there's generally not that much recorded about these women apart from some Apollo anecdotes.
+I couldn't find much about their working conditions or compensation, demographics, not even the names of most of them.
+</p>
+
+<figure style="margin: 2em auto; text-align: center;">
+  <a href="../../assets/sweater_needleworker_screenshot.png" target="_blank" rel="noopener noreferrer">
+    <img src="../../assets/sweater_needleworker_screenshot.png"
+         alt="A Raytheon worker threading wires through a core rope memory assembly"
+         loading="lazy"
+         style="display: block; width: 100%; max-width: 400px; height: auto; margin: 0 auto;">
+  </a>
+  <figcaption><span class="figure-number">Figure 8: </span>A worker described in Raytheon’s original publicity caption as a “space age needleworker”. Raytheon Company, Apollo 11 Press Kit (1969), photograph no. 49925A, David Meerman Scott Collection, reproduced in <a href="https://www.technologystories.org/wp-content/uploads/2019/06/Shorey.pdf#page=3">Shorey and Rosner (2019), Fig. 1</a>.</figcaption>
+</figure>
+
+<p>But we can at least name some of the women:
+Vernell Norman, Caroline Butler, Helen Lennon, Edna Walcott and Mary Julian are identified in a photo from a 1969 Raytheon newsletter, <a href="https://www.bostonglobe.com/metro/2019/06/26/caroline-kennedy-trying-track-down-five-space-age-needle-workers-mass-who-worked-apollo-flight-computers/sMQT7XJsHoXGZwYu8y8q3M/story.html">as reported by The Boston Globe in 2019</a> (their names can also be found <a href="https://shannonswinburn.com/">here</a>), and Mary Lou Rogers is quoted in <a href="https://faculty.washington.edu/dkrosner/files/CHI-2018-Core-Memory.pdf#page=3">Making Core Memory</a>. Kitty Cicardo and Eleanor Capadona, two of the women who worked as first-level supervisors, are also mentioned by name in the following oral history.
+There's also a very recent effort by the Charles River Museum of Industry &amp; Innovation, which is currently actively trying to <a href="https://walthamtimes.org/2026/10/29/the-little-old-ladies-who-helped-humanity-reach-the-moon/">recover the names and stories of the Raytheon weavers</a>.
+</p>
+
+<p>And one particularly good <a href="https://infinite.mit.edu/video/apollo-guidance-computer-project-mit-conference-series-part-3-11302001/">transcript of an oral history from 2001</a> I stumbled upon also helps us a little to avoid reducing them to a side note in this article (note tho that this transcript, too, is yet again an account of men talking about the women).
+</p>
+
+<p>And if you're interested in this topic, I'd recommend you read this transcript (or watch the recording) first (alongside <a href="https://faculty.washington.edu/dkrosner/files/CHI-2018-Core-Memory.pdf">Making Core Memory: Design Inquiry into Gendered Legacies of Engineering and Craftwork</a>), before you move on to other historical sources.
+Particularly interesting here is, for example, Ed Blondin's account of a strike in 1966, when supervisors, foremen and industrial engineers attempted to take over the manufacturing work. But they completely fucked it up because they lacked the expertise. It's also mentioned that engineers listened to the women when they suggested changes to procedures.
+Keep this in mind when you listen to <a href="https://infinite.mit.edu/video/mit-science-reporter%E2%80%94computer-apollo-1965/">other accounts of the manufacturing process</a> that give the impression that the women's work was simple and straightforward or that they were just following instructions.
+</p>
+
+<p>There's certainly also a broader issue of how labour that is considered intellectual or engineering work is appreciated compared to supposedly mundane, manual (and often stereotypically female) labour.
+For example, women's technical labour is often described as "unskilled". There's this stereotype again and again in various historical sources that women are just naturally better at textile crafts rather than having acquired impressive and exceptional skills in these crafts. And not to mention that work doesn't have to be exceptional or considerd skilled to be meaningful.
+</p>
+
+<p>However, I'm just an engineer with opinions. A lot of smarter people than me have done research on this, written papers and articles, and I recommend you have a look at their work.
+A particularly nice starting point is <a href="https://faculty.washington.edu/dkrosner/files/CHI-2018-Core-Memory.pdf">Making Core Memory: Design Inquiry into Gendered Legacies of Engineering and Craftwork</a> by Daniela K. Rosner, Samantha Shorey, Brock Craft and Helen Remick.
+</p>
+
+<p>The sweater's statement on this is quite simple, actually, and very easy to understand, even for engineers:
+</p>
+
+<p>If you don't wind and weave your cores, you don't get blinky LEDs.
+</p>
+
+<p>Without these women's expertise and skill, we wouldn't have made it to the Moon.
+</p>
+
+<p>As simple as that.
+</p>
+
+<a id="tech"></a>
+<h2>Tidings of comfort and core: sweater design considerations</h2><p>Most of the design decisions of the sweater were made to make it easy to build, assemble and use:
+</p>
+
+<p>This starts with its visual design. It's a combination of a miniature weaving loom (like the ones I was forced to use in primary school...) and a PCB.
+And both have to leave enough space that both a soldering and a weaving beginner can easily work with these dimensions while still keeping the whole thing small enough for a kit.
+</p>
+
+<figure style="margin: 2em auto; text-align: center;">
+  <a href="../../assets/sweater_notes1.jpg" target="_blank" rel="noopener noreferrer">
+    <img src="../../assets/sweater_notes1.jpg"
+         alt="Handwritten initial sweater concept sketch, component notes and preliminary excitation calculations"
+         loading="lazy"
+         style="display: block; width: 100%; max-width: 1000px; height: auto; margin: 0 auto;">
+  </a>
+  <figcaption><span class="figure-number">Figure 9: </span>Initial sketches and some back-of-the-envelope calculations. The details changed, the ideological opposition to the 555 was there from the beginning.</figcaption>
+</figure>
+
+<p>And this also influences the component choices: all parts are through-hole and easy to source, nothing extravagant. But it doesn't stop with the parts.
+For a beginner-friendly kit, you want a safe power source and nothing someone could pierce and set on fire with a sewing needle (ugh, LiPos).
+And ideally, future tinkerers also shouldn't be able to electrocute themselves easily (enough for me to be responsible for it).
+</p>
+
+<p>Another thing I put quite a bit of consideration into is making it (hopefully) relatively reliable.
+You want to keep the list of possible things to go wrong during assembly as short as possible; my friends are creative enough with their own ideas of how to break something anyways; they don't need my help here.
+That means that the principle should be simplified enough that details don't matter:
+the sweater will work no matter which direction you wind the pickup winding, it'll work if you miscount the turns a little, it doesn't particularly care about ordinary resistor tolerances, there's only the programming wire and the pickup windings, and you can quite literally bend the wires into a ball and the bits will still work (unless you get a little too enthusiastic about the length of the wires; you may unlock a bonus feature then, but more on this in the next section).
+</p>
+
+<p>The same goes for the textile part. You should be able to get a nice, Christmas-sweatery patch of fabric without knowing how to knit or crochet. And with the mini-loom: if mini-Kati in primary school was able to produce a result with her sticky little paws while her lovely crafts teacher Frau Schrapnelle (not her real name, would fit tho) was yelling at her, that definitely speaks for its ease of use.
+</p>
+
+<p>And the patch is not just decorative: it actually helps with both keeping the ferrite donuts in place and keeping them secure. I was looking for a way to make it comfortable and easy to "reprogram" the memory while still keeping the somewhat fragile donuts in place. And wool is really an excellent carrier and buffer for this.
+</p>
+
+<p>But even though a bit of consideration went into that thing, it's still something I built from scratch on my couch (for completely valid ergonomic reasons and not at all because I'm too lazy to sit at my desk), and I went with the first tested and reliably working version. Because unlike my DnD Christmas gift that my DnD group will receive after Christmas yet again this year, I actually wanted to have the sweater before Christmas. So I'll probably adjust and improve some details in future revisions; for now, it's good enough.
+</p>
+
+<p>And lastly, the most important design decision of all: it could very well use a 555. But it does not. Solely for ideological reasons and to fuck with the internet.
+</p>
+<h2>Season's weavings: getting down to the knitty-gritty</h2><p>See <a href="https://github.com/bitshiftcrazy/ugly_sweater">GitHub</a> for the KiCad files and a detailed BOM (the steps I describe are also summarised there); I'll go a bit into detail here since it's an educational-ish project.
+</p>
+
+<p>As mentioned before, despite being dedicated to the women who wove the way to the Moon, Ugly Sweater has more in common with a simplification of the Bell-like, Di(a)mond core rope memory version than with the AGC's implementation.
+</p>
+
+<p>And this seems to be quite a popular approach. I also tried to find the first hobby adaptation and found <a href="https://qrp.gr/coreROM/">this implementation by SV3ORA</a>, which is certainly among the early well-documented ones I could find. But I also found earlier references with dead links. In any case, if you're interested in different versions, you definitely won't have trouble finding them; core rope memory really is nerd bait.
+But that's just for perspective.
+</p>
+
+<p>Ugly Sweater's principle of operation is quite simple: you can either build a nibble (4 bits) or a full byte (8 bits). Each bit's state is displayed by an LED corresponding to a ferrite donut.
+The circuit realises the bits of core rope memory with inductive coupling. Data is "stored" through the physical routing of a programming wire and is continuously read by hardware-only circuitry (which is an odd way to say this, but I'm trying to make clear that there's no microcontroller or firmware).
+So just the arrangement of the programming wire and whether it goes through or around a donut decides whether we have a 1 or a 0, LED on or LED off.
+And for the purpose of the sweater, this is enough. After all, it's meant as just a fun way to make this principle accessible, and not to actually fly to the Moon.
+</p>
+
+<p>The whole thing is powered by three AA batteries, giving us a nominal supply voltage of 4.5 V.
+</p>
+
+<figure style="max-width: 74ch; margin: 2rem auto;">
+  <div style="display: flex; max-width: 800px; margin: 0 auto;
+              gap: 8px; align-items: flex-start;">
+    <a href="../../assets/sweater_byte_close.jpg"
+       target="_blank" rel="noopener noreferrer"
+       style="flex: 1; min-width: 0;">
+      <img src="../../assets/sweater_byte_close.jpg"
+           alt="Front of the assembled sweater with all eight LEDs lit and the programming wire routed through the cores"
+           loading="lazy"
+           style="display: block; width: 100%; height: auto;">
+    </a>
+    <a href="../../assets/sweater_byte_back.jpg"
+       target="_blank" rel="noopener noreferrer"
+       style="flex: 1; min-width: 0;">
+      <img src="../../assets/sweater_byte_back.jpg"
+           alt="Back of the assembled sweater showing through-hole circuitry and the woven wool patch"
+           loading="lazy"
+           style="display: block; width: 100%; height: auto;">
+    </a>
+  </div>
+  <figcaption><span class="figure-number">Figure 10: </span>Front and back of the fully assembled sweater.</figcaption>
+</figure>
+
+<figure style="margin: 2em auto; text-align: center;">
+  <a href="../../assets/sweater_manual_page3.png" target="_blank" rel="noopener noreferrer">
+    <img src="../../assets/sweater_manual_page3.png"
+         alt="Manual page with annotated sweater and four stages of operation"
+         loading="lazy"
+         style="display: block; width: 100%; max-width: 450px; height: auto; margin: 0 auto;">
+  </a>
+  <figcaption><span class="figure-number">Figure 11: </span>A little overview of the principle of operation, from the <a href="https://github.com/bitshiftcrazy/ugly_sweater/blob/main/ugly_sweater_manual.pdf">assembly and operating manual</a>.</figcaption>
+</figure>
+<h3>Excitation</h3><p>For ideological reasons, the sweater uses a Schmitt-trigger inverter (SN74HC14N) as an RC oscillator that generates a periodic signal. This signal drives a MOSFET (2N7000), which in turn repeatedly switches the current through the programming wire that is shared by all our donuts.
+</p>
+
+<p>The oscillator itself consists of very few components: one of the six inverters in the SN74HC14N, a 2.2 kΩ feedback resistor and a 1 µF capacitor. The capacitor is repeatedly charged and discharged through the resistor until the respective switching thresholds of the Schmitt trigger are reached.
+</p>
+
+<p>The programming wire is connected to our supply voltage through a 150 Ω current-limiting resistor. With our nominal 4.5 V supply voltage, this limits the current through the programming wire to about 30 mA (ignoring the resistance of the wire and the MOSFET). A Schottky diode offers a path for inductive current when the MOSFET switches off.
+</p>
+
+<math display="block">
+  <msub><mi>I</mi><mi>max</mi></msub>
+  <mo>=</mo>
+  <mfrac>
+    <msub><mi>V</mi><mi>CC</mi></msub>
+    <msub><mi>R</mi><mn>20</mn></msub>
+  </mfrac>
+  <mo>=</mo>
+  <mfrac>
+    <mrow><mn>4.5</mn><mtext> V</mtext></mrow>
+    <mrow><mn>150</mn><mtext> Ω</mtext></mrow>
+  </mfrac>
+  <mo>=</mo>
+  <mn>30</mn><mtext> mA</mtext>
+</math>
+
+<p>And the resulting changes in current make it possible to read the encoded information in the wire through electromagnetic induction. The important part here is the change in current, rather than just the current itself. Just sending a constant current through our programming wire wouldn't give us much to look at.
+</p>
+<h3>Encoding information</h3><p>Each of our bits is one ferrite donut with a pickup winding, meaning wire wound around it. In the case of the sweater, that's approximately 30 turns per donut.
+</p>
+
+<p>When the programming wire goes through a donut, the arrangement basically forms a small transformer, and the programming wire acts as a single-turn primary winding, the pickup winding as its secondary.
+</p>
+
+<p>The changes in current through the programming wire induce voltage pulses in the pickup winding. Or, to put it in terms of Faraday's law, the induced voltage depends on the number of turns of our pickup winding and the rate of change of the magnetic flux through it.
+</p>
+
+<math display="block">
+  <msub><mi>V</mi><mi>ind</mi></msub>
+  <mo>=</mo>
+  <mo>−</mo><mi>N</mi>
+  <mfrac>
+    <mrow><mi>d</mi><mi>Φ</mi></mrow>
+    <mrow><mi>d</mi><mi>t</mi></mrow>
+  </mfrac>
+</math>
+
+<p>Where N is the number of turns of our pickup winding, Φ is the magnetic flux through each turn and t is time.
+</p>
+
+<p>If the programming wire goes around the donut, this coupling is (mostly) gone.
+</p>
+
+<p>This means we can encode binary information in our donuts by either leading the programming wire through or around a donut, 1 or 0. Easy, easy.
+</p>
+
+<figure style="margin: 2em auto; text-align: center;">
+  <a href="../../assets/sweater_byte_done.jpg" target="_blank" rel="noopener noreferrer">
+    <img src="../../assets/sweater_byte_done.jpg"
+         alt="The programmed sweater with every other LED illuminated"
+         loading="lazy"
+         style="display: block; width: 100%; max-width: 1000px; height: auto; margin: 0 auto;">
+  </a>
+  <figcaption><span class="figure-number">Figure 12: </span>An alternating bit pattern with flux residues and lint: 10101010.</figcaption>
+</figure>
+
+<p>And this also means we don't have to be particularly precise about the actual voltage we induce. We just need to be able to reliably distinguish the two states from each other.
+</p>
+
+<p>Which helped a lot during my couch-based experiments btw. I somehow managed to find my shakiest breadboard and the circuit is very much designed around its wobbly-ness.
+</p>
+<h3>Reading memory</h3><p>Each donut's pickup winding is connected to a detector circuit that consists of a Schottky diode (BAT85) and a RC network, that converts the voltage pulses into a stable-ish voltage.
+</p>
+
+<p>The diode rectifies the induced pulses, charging a 1 nF capacitor, while a 1 MΩ resistor provides a discharge path for the capacitor. This gives us an RC time constant of 1 ms.
+</p>
+
+<math display="block">
+  <mi>τ</mi>
+  <mo>=</mo>
+  <mi>R</mi><mi>C</mi>
+  <mo>=</mo>
+  <mn>1</mn><mtext> MΩ</mtext>
+  <mo>⋅</mo>
+  <mn>1</mn><mtext> nF</mtext>
+  <mo>=</mo>
+  <mn>1</mn><mtext> ms</mtext>
+</math>
+
+<p>We essentially have a little peak detector for each of our bits.
+</p>
+
+<p>Since we repeatedly switch the current through our programming wire on and off, we induce voltage pulses of both polarities. Reversing the direction of our pickup winding reverses these polarities, but there are still positive pulses that our detector can make use of. In practice, both winding directions work reliably with the sweater's circuitry.
+</p>
+
+<p>In my measurements across the detector capacitor, the difference between our two states was quite pronounced: with the programming wire going through a donut, I measured voltages between 0.73 V and 0.98 V, depending on the supply voltage and the individual winding. With the programming wire going around the donut, I measured almost 0 V, with occasional little fluctuations of around 0.01 V.
+</p>
+
+<figure style="max-width: 74ch; margin: 2rem auto;">
+  <div style="display: flex; max-width: 800px; margin: 0 auto;
+              gap: 8px; align-items: flex-start;">
+    <a href="../../assets/sweater_breadboard_tes1t.jpg"
+       target="_blank" rel="noopener noreferrer"
+       style="flex: 1; min-width: 0;">
+      <img src="../../assets/sweater_breadboard_tes1t.jpg"
+           alt="Breadboard setup with the multimeter displaying 0.000 volts"
+           loading="lazy"
+           style="display: block; width: 100%; height: auto;">
+    </a>
+    <a href="../../assets/sweater_breadboard_test.jpg"
+       target="_blank" rel="noopener noreferrer"
+       style="flex: 1; min-width: 0;">
+      <img src="../../assets/sweater_breadboard_test.jpg"
+           alt="Breadboard setup with the multimeter displaying 0.845 volts"
+           loading="lazy"
+           style="display: block; width: 100%; height: auto;">
+    </a>
+  </div>
+  <figcaption><span class="figure-number">Figure 13: </span> Couch-based breadboard measurements: 0.000 V for a 0 (left), 0.845 V for a 1 (right).</figcaption>
+</figure>
+
+<p>So somewhere between those two voltage levels is where we want to have our threshold for deciding whether we have a 1 or a 0.
+</p>
+
+<p>Two LM339N quad comparators compare the eight voltages against a reference voltage and, so to say, translate the analogue signals into binary.
+</p>
+
+<p>The reference voltage is produced by a simple voltage divider consisting of a 100 kΩ and a 10 kΩ resistor, giving us a reference voltage of approximately 0.41 V with our nominal 4.5 V supply voltage.
+</p>
+
+<math display="block">
+  <msub><mi>V</mi><mi>ref</mi></msub>
+  <mo>=</mo>
+  <msub><mi>V</mi><mi>CC</mi></msub>
+  <mfrac>
+    <msub><mi>R</mi><mn>19</mn></msub>
+    <mrow>
+      <msub><mi>R</mi><mn>18</mn></msub>
+      <mo>+</mo>
+      <msub><mi>R</mi><mn>19</mn></msub>
+    </mrow>
+  </mfrac>
+  <mo>=</mo>
+  <mfrac>
+    <mrow><mn>4.5</mn><mtext> V</mtext></mrow>
+    <mn>11</mn>
+  </mfrac>
+  <mo>≈</mo>
+  <mn>0.409</mn><mtext> V</mtext>
+</math>
+
+<p>This leaves us quite a bit of room on either side of the threshold, which is also why you don't have to be terribly precise when winding your donuts. And this also means that our reference voltage isn't fixed but scales with our battery voltage.
+</p>
+
+<p>Each comparator controls an LED that visually represents our bit (0 off, 1 on). The LM339 has open-collector outputs, meaning that when the detected voltage exceeds our reference voltage, the output sinks current through the corresponding LED and its 2 kΩ current-limiting resistor.
+</p>
+
+<p>So in total, our LEDs display one byte physically woven into the programming wire donut arrangement.
+</p>
+
+<p>And since the information is stored in just the wire arrangement rather than a magnetic state, no power is needed to retain the stored information. Reprogramming the memory is just changing the wire routing.
+</p>
+
+<p>In the case of this sweater kit, this also means the implementation is not quite as read-only as its historical references: you can do it live by moving the programming wire around with the sweater turned on.
+</p>
+
+<figure style="margin: 2em auto; text-align: center;">
+  <a href="../../assets/sweater_single_bits.jpg" target="_blank" rel="noopener noreferrer">
+    <img src="../../assets/sweater_single_bits.jpg"
+         alt="A collage of eight photographs showing each LED illuminated individually in sequence"
+         loading="lazy"
+         style="display: block; width: 100%; max-width: 1000px; height: auto; margin: 0 auto;">
+  </a>
+  <figcaption><span class="figure-number">Figure 14: </span>A little manual LED bit runner (I spare you and myself all 256 states).</figcaption>
+</figure>
+
+<figure style="margin: 2em auto; text-align: center;">
+  <video controls playsinline preload="none"
+         style="display: block; width: 100%; max-width: 1000px; height: auto; margin: 0 auto;">
+    <source src="../../assets/sweater_programming.mp4" type="video/mp4">
+    Your browser does not support embedded video. <a href="../../assets/sweater_programming.mp4">Watch the programming demonstration.</a>
+  </video>
+  <figcaption><span class="figure-number">Figure 15: </span> Wrestling a byte: reprogramming the sweater by hand.</figcaption>
+</figure>
+<h3>The aforementioned bonus feature</h3><p>One particularly entertaining mindfuck during my couch-based breadboard experiments was what happened when I got a little too enthusiastic about my wire lengths:
+Sometimes during my measurements that bordered on yoga with my setup, I had inexplicable voltage spikes. I checked the wires, measured again, got progressively confused about where the fuck that was coming from. Until I noticed that whenever my phone that I had lying nearby had WiFi traffic, my donut voltage would spike. And I could actually reproduce this reliably by generating traffic to my phone.
+So apparently, if you work sloppily enough, you can even unlock a secret, crude WiFi/RF activity detection feature.
+As someone who used to work as a WiFi firmware developer, this was quite the flashback.
+</p>
+
+<p>I couldn't reproduce this phenomenon with the finished sweater and its less spaghetti-esque wires tho.
+</p>
+<h2>A looming memory problem: from breadboard to PCB</h2><figure style="margin: 2em auto; text-align: center;">
+  <a href="../../assets/sweater_notes.jpg" target="_blank" rel="noopener noreferrer">
+    <img src="../../assets/sweater_notes.jpg"
+         alt="The finished glowing sweater beside its original handwritten concept sketch"
+         loading="lazy"
+         style="display: block; width: 100%; max-width: 1000px; height: auto; margin: 0 auto;">
+  </a>
+  <figcaption><span class="figure-number">Figure 16: </span>From a little notebook sketch and me thinking on paper, to eight working bits.</figcaption>
+</figure>
+
+<p>This is just a little recollection of the development process of this project.
+And seriously, the main challenges that arose were due to the fact that I for some reason decided to do the breadboard tests on my couch. With all the consequences.
+It's cold these days, you know, and blankets are particularly determined to not let go of you; this was clearly entirely outside of my control.
+And so I abandoned my beautiful Rigol oscilloscope on my workbench as well as proper capacitors (the ceramics were far up on my shelf...) and built the first experiments with quite literally what I had in reach.
+</p>
+
+<p>I started with one ferrite donut to figure out the threshold for our comparator, then expanded to two donuts and eventually four. And (not that surprisingly, tbh), the capacitor values I had in reach turned out to not work particularly well, so I eventually had to do the climb to get proper ones.
+</p>
+
+<figure style="max-width: 74ch; margin: 2rem auto;">
+  <div style="display: flex; max-width: 800px; margin: 0 auto;
+              gap: 8px; align-items: flex-start;">
+    <a href="../../assets/sweater_breadboard_1bit.jpg"
+       target="_blank" rel="noopener noreferrer"
+       style="flex: 1; min-width: 0;">
+      <img src="../../assets/sweater_breadboard_1bit.jpg"
+           alt="One wound ferrite core and one illuminated LED on a breadboard"
+           loading="lazy"
+           style="display: block; width: 100%; height: auto;">
+    </a>
+    <a href="../../assets/sweater_breadboard_2bit.jpg"
+       target="_blank" rel="noopener noreferrer"
+       style="flex: 1; min-width: 0;">
+      <img src="../../assets/sweater_breadboard_2bit.jpg"
+           alt="Two wound ferrite cores and two LEDs on the expanded breadboard setup"
+           loading="lazy"
+           style="display: block; width: 100%; height: auto;">
+    </a>
+  </div>
+  <figcaption><span class="figure-number">Figure 17: </span>One bit and two bits on the couch-based breadboard setup.</figcaption>
+</figure>
+
+<p>On the pro side: the fact that I got this circuit to work and designed it around the world's wobbliest breadboard, good enough-ish capacitor and resistor values, and a pocket osci that has the sensitivity of a pachyderm means that the final, clean result is actually quite reliable (high-altitude training for circuits, I know this is not how this works...). Was the suffering for this reasonable? Not quite. But at least I wasn't cold.
+</p>
+
+<p>As usual, I designed the PCB in KiCad and did the "artwork" in Inkscape. No big surprises here, except that I copy-pasted a lot (!) of squares in Inkscape to get this knit-like sweater pattern.
+I made an attempt to do some little rocket and moon patterns, but was informed that the rockets rather remind people of syringes or...less PG things. I leave this up to the gentle observer.
+The routing can certainly be improved, but the ugliness was worth having the thing before the holidays. Two of the silkscreen quotes are taken from <a href="https://www.ibiblio.org/apollo/listings/Luminary099/THE_LUNAR_LANDING.agc.html">AGC's Luminary source code</a>.
+</p>
+
+<figure style="max-width: 74ch; margin: 2rem auto;">
+  <div style="display: flex; max-width: 800px; margin: 0 auto;
+              gap: 8px; align-items: flex-start;">
+    <a href="../../assets/sweater_front.jpg"
+       target="_blank" rel="noopener noreferrer"
+       style="flex: 1; min-width: 0;">
+      <img src="../../assets/sweater_front.jpg"
+           alt="Front of the bare blue and gold sweater-shaped PCB with pixel-style patterns"
+           loading="lazy"
+           style="display: block; width: 100%; height: auto;">
+    </a>
+    <a href="../../assets/sweater_back.jpg"
+       target="_blank" rel="noopener noreferrer"
+       style="flex: 1; min-width: 0;">
+      <img src="../../assets/sweater_back.jpg"
+           alt="Back of the bare PCB showing component footprints and the dedication"
+           loading="lazy"
+           style="display: block; width: 100%; height: auto;">
+    </a>
+  </div>
+  <figcaption><span class="figure-number">Figure 18: </span>Front and back of the bare PCB, including the mini weaving loom.</figcaption>
+</figure>
+
+<p>Soldering the finished PCB went well. I only encountered some minor things that could be annoying for a beginner and that I plan to change for future revisions: for example, for some reason I randomly changed the physical orientation of the Schottky diodes on the PCB; it'd be nicer to have some consistency there.
+</p>
+
+<figure style="margin: 2em auto; text-align: center;">
+  <a href="../../assets/sweater_bare_nibble.jpg" target="_blank" rel="noopener noreferrer">
+    <img src="../../assets/sweater_bare_nibble.jpg"
+         alt="Partly assembled PCB with four ferrite cores and four glowing LEDs before the fabric is woven"
+         loading="lazy"
+         style="display: block; width: 100%; max-width: 1000px; height: auto; margin: 0 auto;">
+  </a>
+  <figcaption><span class="figure-number">Figure 19: </span>The first nibble on the PCB.</figcaption>
+</figure>
+
+<p>Weaving did not go that well, but mostly because I didn't remove flux residues well enough and it turned into a rather sticky affair. But in the end, even I managed to produce a patch of fabric.
+</p>
+
+<figure style="max-width: 74ch; margin: 2rem auto;">
+  <div style="display: flex; max-width: 800px; margin: 0 auto;
+              gap: 8px; align-items: flex-start;">
+    <a href="../../assets/sweater_weaving_process.jpg"
+       target="_blank" rel="noopener noreferrer"
+       style="flex: 1; min-width: 0;">
+      <img src="../../assets/sweater_weaving_process.jpg"
+           alt="Partially woven wool patch on the PCB loom with exposed warp threads"
+           loading="lazy"
+           style="display: block; width: 100%; height: auto;">
+    </a>
+    <a href="../../assets/sweater_weaving_done.jpg"
+       target="_blank" rel="noopener noreferrer"
+       style="flex: 1; min-width: 0;">
+      <img src="../../assets/sweater_weaving_done.jpg"
+           alt="Completed woven wool patch on the PCB loom before mounting the ferrite cores"
+           loading="lazy"
+           style="display: block; width: 100%; height: auto;">
+    </a>
+  </div>
+  <figcaption><span class="figure-number">Figure 20: </span>Weaving the wool patch directly on the PCB.</figcaption>
+</figure>
+
+<p>I think the most interesting takeaway to me was really just how goddamn annoying it is to wind enamelled wire through ferrite donuts, and mind you, I already chose larger donuts specifically because I anticipated this. You really get to work for your eight bits. Also: if you noticed that my winding is relatively evenly spaced, this is mainly due to me trying not to lose track of how many turns I did.
+</p>
+
+<p>Finally, I also created a retro-inspired, zine-like manual with both some project background and graphical soldering and assembly instructions. Since I'm still stuck in that Canva subscription to provide my DnD players with assets and handouts they can forget about (that was a joke, they're wonderfully engaged players or sufficiently scared to not forget things), I might as well make good use of all the nice fonts that come with it. And I had far too much fun browsing through vintage electronics magazines for this. For some reason, it seemed to have been en vogue at the time to print the most random things in bold, and I tried to reproduce this in my manual.
+</p>
+
+<figure style="max-width: 74ch; margin: 2rem auto;">
+  <div style="display: flex; max-width: 400px; margin: 0 auto;
+              gap: 8px; align-items: flex-start;">
+    <a href="../../assets/sweater_manual_page1.png"
+       target="_blank" rel="noopener noreferrer"
+       style="flex: 1; min-width: 0;">
+      <img src="../../assets/sweater_manual_page1.png"
+           alt="Vintage-inspired Ugly Sweater assembly and operating manual cover"
+           loading="lazy"
+           style="display: block; width: 100%; height: auto;">
+    </a>
+    <a href="../../assets/sweater_manual_page2.png"
+       target="_blank" rel="noopener noreferrer"
+       style="flex: 1; min-width: 0;">
+      <img src="../../assets/sweater_manual_page2.png"
+           alt="Manual page introducing core rope memory and the women who manufactured it"
+           loading="lazy"
+           style="display: block; width: 100%; height: auto;">
+    </a>
+  </div>
+  <figcaption><span class="figure-number">Figure 21: </span>A little retro-inspired <a href="https://github.com/bitshiftcrazy/ugly_sweater/blob/main/ugly_sweater_manual.pdf">assembly and operating manual</a>.</figcaption>
+</figure>
+
+<p>Currently, some kits are on their way to some brave tinkerers who kindly volunteered to test-assemble the sweaters, so I'm really curious how someone who's not me feels about building the kit.
+This also means that there will be probably some more things I'll adjust based on their feedback.
+I also plan to do a less holiday version, after all it should be possible to have fun with core rope memory all year long.
+</p>
+
+<figure style="max-width: 74ch; margin: 2rem auto;">
+  <div style="display: flex; max-width: 400px; margin: 0 auto;
+              gap: 8px; align-items: flex-start;">
+    <a href="../../assets/sweater_kit2.jpg"
+       target="_blank" rel="noopener noreferrer"
+       style="flex: 1; min-width: 0;">
+      <img src="../../assets/sweater_kit2.jpg"
+           alt="Packaged kit with a bare PCB on a blue card, envelope and small kraft paper box"
+           loading="lazy"
+           style="display: block; width: 100%; height: auto;">
+    </a>
+    <a href="../../assets/sweater_kit.jpg"
+       target="_blank" rel="noopener noreferrer"
+       style="flex: 1; min-width: 0;">
+      <img src="../../assets/sweater_kit.jpg"
+           alt="Opened component card with LEDs, resistors, diodes and capacitors arranged in rows"
+           loading="lazy"
+           style="display: block; width: 100%; height: auto;">
+    </a>
+  </div>
+  <figcaption><span class="figure-number">Figure 22: </span>A little Christmas kit: silicon and sundries, wool, wire and donuts.</figcaption>
+</figure>
+
+<p>To me at least, it was a very crafty process, and most parts of it even were fun. To the people who eventually receive one of the sweaters for Christmas: just know that the "made with love" lost its accuracy somewhere around the first quarter of weaving the patch.
+</p>
+<h2>Don we now our binary apparel: tying up loose ends</h2><p>If you feel like spending one of your long winter evenings weaving memories and a bit of computer history yourself, you'll find all the files and instructions you need for it on <a href="https://github.com/bitshiftcrazy/ugly_sweater">GitHub</a>, as well as the retro-inspired manual.
+I'll also be wandering around 40c3 like a deranged NPC and trading PCBs (in exchange for completed quests; I've made a list; you'll recognise me by the question mark above my head).
+</p>
+
+<p>In any case, I hope that people who embark on this crafty endeavour will gain some of the same appreciation and admiration for the technology behind it, and especially for the women who wove the memory, that building it gave me.
+</p>
+
+<figure style="margin: 2em auto; text-align: center;">
+  <a href="../../assets/sweater_outdoor4.jpg" target="_blank" rel="noopener noreferrer">
+    <img src="../../assets/sweater_outdoor4.jpg"
+         alt="The finished illuminated sweater held against a softly blurred frosty winter landscape"
+         loading="lazy"
+         style="display: block; width: 100%; max-width: 1000px; height: auto; margin: 0 auto;">
+  </a>
+  <figcaption><span class="figure-number">Figure 23: </span>Season’s weavings!</figcaption>
+</figure>
+
+<p>With that, happy soldering and season's weavings!
+</p>
+<div id="postamble">Made with Emacs :)
+<p><a href="../../disclaimer.html"> Disclaimer </a>
+</p></div></div></div></div></body>
+</html>

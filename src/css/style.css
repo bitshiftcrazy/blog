@@ -2093,3 +2093,8 @@ body.page-journal #content::after {
   }
 }
 
+math[display="block"] {
+    margin: 1.5em auto;
+    font-size: 1.1em;
+    overflow-x: auto;
+}
