@@ -1,0 +1,467 @@
+#+setupfile: ~/.emacs.d/org-templates/level1-slim.org
+#+title: 2026: Another year of Silicon, Solder and (Side) Sidequests
+#+date: "<2026-12-31 Thu 17:00>"
+#+keywords: making, electronics, kicad, dnd, community
+#+description: This is supposed to be my personal little recap of my 2026 in making stuff and sharing it online. Since I've rambled excessively about my favourite and finished projects already, this post is dedicated to the pile of stuff that never made it (and probably will never make it) into a dedicated post. Think of it as sniffing around my personal diary, because it's definitely meant as a little note to my future self, and I don't mind if the two people actually reading my blog see it as well.
+
+* 2026: Another year of Silicon, Solder and (Side) Sidequests
+
+#+attr_html: :class tldr 
+#+BEGIN_DIV
+ This is supposed to be my personal little recap of my 2026 in making stuff and sharing it online. Since I've rambled excessively about my favourite and finished projects already, this post is dedicated to the pile of stuff that never made it (and probably will never make it) into a dedicated post. Think of it as sniffing around my personal diary, because it's definitely meant as a little note to my future self, and I don't mind if the two people actually reading my blog see it as well.
+#+END_DIV  
+
+#+BEGIN_EXPORT html
+<figure style="margin: 2em auto; text-align: center;">
+  <a href="../../assets/2026_polly_pocket_makerspace_pcbs.jpg" target="_blank" rel="noopener noreferrer">
+    <img src="../../assets/2026_polly_pocket_makerspace_pcbs.jpg"
+         alt="An open pink Polly Pocket suitcase with colourful drawers, surrounded by handmade circuit boards and conference badges"
+         loading="lazy"
+         style="display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto;">
+  </a>
+  <figcaption><span class="figure-number">Figure 1: </span>A little collection of electronic oddities, conference badges and PCB trades.</figcaption>
+</figure>
+#+END_EXPORT
+
+** 365 days of unsupervised access to KiCad and adult money
+
+2026 has certainly been an eventful year, to say the least. I'm finishing this article right after the greatest jump scare of the year: I had to leave 40c3 early because my father decided to volunteer as a cautionary example of why personal safety measures for DIY projects must be taken seriously. Obviously, I'm coping with humour. My dad was lucky in a truly horrible accident, and I'm so relieved he's alive, has all of his limbs attached (again) and will be alright.
+
+That should give you an idea of the state of my brain while I'm typing this.
+
+2026 surprised me with quite a lot of things I most definitely did not have on my bingo card:
+
+My little PinkPad suddenly went viral six years after its birth due to the 2026 femme cyberdeck movement, I was interviewed by my favourite leftist newspaper about it, and it may even end up in a toy museum. Somehow, I finally managed to actually get myself to write and post about my projects more frequently, partially fuelled by the PinkPad incident, and I learned a lot about why I share things and how I prefer to do so. And most importantly, after a personally challenging time, I finally had the capacity to participate in the community again this year, visited quite a few conferences and connected with many truly amazing creatures.
+
+And despite 2026's challenges, I collected some wonderful memories along the way (and I'm not referring to core rope memory for a change): I celebrated a very hacky birthday at an Italian mountain lake, I swapped (pink) PCBs with people all around the globe, I had amazingly tender conversations with fellow femmes in tech, I played DnD under the full moon and I ended the year rummaging through ICs while sitting on the floor under the Fairy Dust rocket (like, before that very disturbing phone call), just to name a few.
+
+And I'd also like to take this opportunity for some awkward thanks: if we swapped PCBs this year or chatted about some niche Soviet vacuum tubes or two-tone solder mask, if you've written about one of my projects, sent me some feedback or let me see or play around with your obscure contraptions, please know that I'm really grateful and it all meant a lot to me.
+
+Having niche and intense special interests so often feels like raising your hand for a high five, only for the other person to shake it. My loved ones are, of course, very supportive and do their best to fake enthusiasm for my weirdness, but it feels good to encounter others who are on the same wavelength of weirdness from time to time.
+
+** In Pursuit of Absolutely No Commercially Viable Ideas
+
+*** PinkPad's awkward cousins
+
+First up are two neglected cyberdeck-ish projects of mine: Pocket Unicorn and Leafpad.
+
+Pocket Unicorn is something I've actually been dragging around and procrastinating on since 2022. Meant as an evolution stage of the PinkPad, it was supposed to feature a mechanical keyboard and an FPGA. But as it turned out, proper mechanical keyboards are something I find very impractical in a small cyberdeck that's limited to a peculiar shape. With a keyboard that minimal, I'd want a proper split layout, and as it is, typing is just clumsy and inconvenient. And even though my cyberdeck projects often look unusual, I still want them to be practical.
+
+#+BEGIN_EXPORT html
+<figure style="max-width: 74ch; margin: 2rem auto;">
+  <div style="display: flex; max-width: 650px; margin: 0 auto;
+              gap: 8px; align-items: flex-start;">
+    <a href="../../assets/2026_pocket_unicorn.jpg"
+       target="_blank" rel="noopener noreferrer"
+       style="flex: 1; min-width: 0;">
+      <img src="../../assets/2026_pocket_unicorn.jpg"
+           alt="An open pink unicorn-shaped toy case containing a small display and a custom purple keyboard PCB"
+           loading="lazy"
+           style="display: block; width: 100%; height: auto;">
+    </a>
+    <a href="../../assets/2026_pocket_unicorn_keeb_back.jpg"
+       target="_blank" rel="noopener noreferrer"
+       style="flex: 1; min-width: 0;">
+      <img src="../../assets/2026_pocket_unicorn_keeb_back.jpg"
+           alt="The underside of the purple keyboard PCB with hand-soldered switches, jumper wires and a microcontroller board"
+           loading="lazy"
+           style="display: block; width: 100%; height: auto;">
+    </a>
+  </div>
+  <figcaption><span class="figure-number">Figure 2: </span>Pocket Unicorn in various states of assembly (left) and the rather adventurous backside of its keyboard (right).</figcaption>
+</figure>
+#+END_EXPORT
+
+A cyberdeck featuring an FPGA was even more of a challenge than that ridiculous keyboard, because, well, that shit is expensive. And so far, the only FPGA-ish thing I've been able to acquire is a disappointing Xilinx dev board. Why would I even want to do this? No particular reason beyond "that'd be kinda neat". Will I ever finish this deck? The odds are not in our favour (if you have unused FPGAs of any kind lying around, donations are welcome).
+
+#+BEGIN_EXPORT html
+<figure style="max-width: 74ch; margin: 2rem auto;">
+  <div style="display: flex; max-width: 650px; margin: 0 auto;
+              gap: 8px; align-items: flex-start;">
+    <a href="../../assets/2026_pocket_unicorn_keeb_caps.jpg"
+       target="_blank" rel="noopener noreferrer"
+       style="flex: 1; min-width: 0;">
+      <img src="../../assets/2026_pocket_unicorn_keeb_caps.jpg"
+           alt="Custom purple unicorn-themed mechanical keyboard with cream keycaps fitted into the toy case"
+           loading="lazy"
+           style="display: block; width: 100%; height: auto;">
+    </a>
+    <a href="../../assets/2026_pocket_unicorn_xilinx.jpg"
+       target="_blank" rel="noopener noreferrer"
+       style="flex: 1; min-width: 0;">
+      <img src="../../assets/2026_pocket_unicorn_xilinx.jpg"
+           alt="A black Xilinx and Avnet development board mounted inside the open pink unicorn case"
+           loading="lazy"
+           style="display: block; width: 100%; height: auto;">
+    </a>
+  </div>
+  <figcaption><span class="figure-number">Figure 3: </span>The populated mechanical keyboard (left) and the very ambitious FPGA plans (right).</figcaption>
+</figure>
+#+END_EXPORT
+
+The Leafpad was meant as an educational little cyberdeck-ish, tablet-ish project for a beginner-friendly tutorial. No special materials or custom PCBs, just a generic Raspberry Pi deck with bark.
+
+But the thing is, a lot of people have already made far better beginner-friendly tutorials than I could ever write. So now it's just my LARP deck. And while this is certainly meant as a joke about the idiots calling women building cyberdecks "LARPing", I also mean that literally: it's dangling from my druid cosplay when I'm out at ren faires and the like.
+
+#+BEGIN_EXPORT html
+<figure style="max-width: 74ch; margin: 2rem auto;">
+  <div style="display: flex; max-width: 650px; margin: 0 auto;
+              gap: 8px; align-items: flex-start;">
+    <a href="../../assets/2026_leafpad_arch.jpg"
+       target="_blank" rel="noopener noreferrer"
+       style="flex: 1; min-width: 0;">
+      <img src="../../assets/2026_leafpad_arch.jpg"
+           alt="A leaf-shaped bark-covered Raspberry Pi tablet showing an Arch Linux terminal"
+           loading="lazy"
+           style="display: block; width: 100%; height: auto;">
+    </a>
+    <a href="../../assets/2026_leafpad_onboard.jpg"
+       target="_blank" rel="noopener noreferrer"
+       style="flex: 1; min-width: 0;">
+      <img src="../../assets/2026_leafpad_onboard.jpg"
+           alt="The Leafpad display showing pixel ghosts above a green and blue on-screen keyboard"
+           loading="lazy"
+           style="display: block; width: 100%; height: auto;">
+    </a>
+  </div>
+  <figcaption><span class="figure-number">Figure 4: </span>The Leafpad running Arch Linux (left) and its on-screen keyboard (right).</figcaption>
+</figure>
+#+END_EXPORT
+
+*** A cabinet of pink curiosities
+
+The Polly Pocket Mobile Makerspace certainly wins in the category of "most useful build of the year": I've had this little Polly Pocket suitcase for quite a while, too, and until this year I'd only ever thrown stuff into it without even attempting to establish a system. Shout-out to the person at Hackaday Europe who still managed to spot a multimeter in that pile that not even I knew was in there.
+
+#+BEGIN_EXPORT html
+<figure style="max-width: 74ch; margin: 2rem auto;">
+  <div style="display: flex; max-width: 650px; margin: 0 auto;
+              gap: 8px; align-items: flex-start;">
+    <a href="../../assets/2026_polly_pocket_makerspace_before.jpg"
+       target="_blank" rel="noopener noreferrer"
+       style="flex: 1; min-width: 0;">
+      <img src="../../assets/2026_polly_pocket_makerspace_before.jpg"
+           alt="The old Polly Pocket suitcase interior filled with circuit boards, tape and electronics without drawers"
+           loading="lazy"
+           style="display: block; width: 100%; height: auto;">
+    </a>
+    <a href="../../assets/2026_polly_pocket_makerspace_stuff.jpg"
+       target="_blank" rel="noopener noreferrer"
+       style="flex: 1; min-width: 0;">
+      <img src="../../assets/2026_polly_pocket_makerspace_stuff.jpg"
+           alt="A pink Polly Pocket suitcase surrounded by an arrangement of soldering tools, a multimeter, circuit boards, breadboards and electronic supplies"
+           loading="lazy"
+           style="display: block; width: 100%; height: auto;">
+    </a>
+  </div>
+  <figcaption><span class="figure-number">Figure 5: </span>The previous state of affairs (left) and some of the supplies that need to fit into the suitcase (right).</figcaption>
+</figure>
+#+END_EXPORT
+
+But this year I finally found some time to build an actual little cabinet with drawers into it. It's home to soldering equipment (even a tiny SMD heat plate), including a Pinecil with a Polly Pocket doll in its case (thank you so much to the woman who was soldering next to me at the Open Hardware Summit and suggested this!). It also contains the most important tools and supplies, tiny cutting mats and helping hands, some microcontroller all-rounders and basically anything you may want or need for mobile making.
+
+#+BEGIN_EXPORT html
+<figure style="margin: 2em auto; text-align: center;">
+  <a href="../../assets/2026_polly_pocket_makerspace_full.jpg" target="_blank" rel="noopener noreferrer">
+    <img src="../../assets/2026_polly_pocket_makerspace_full.jpg"
+         alt="Open Polly Pocket suitcase fitted with colourful drawers containing soldering supplies, test leads and a multimeter"
+         loading="lazy"
+         style="display: block; width: 100%; max-width: 1000px; height: auto; margin: 0 auto;">
+  </a>
+  <figcaption><span class="figure-number">Figure 6: </span>The mobile makerspace with its little cabinet of drawers.</figcaption>
+</figure>
+#+END_EXPORT
+
+Since it's meant for people to borrow stuff at conferences, I plan to add a touchscreen and an inventory system in the near future so that people can actually see what's in it or leave a note about how long they plan to borrow something. Eventually, I'll also add a miniature SAO wall at the back. Another unintended bonus feature: it's a great side table.
+
+#+BEGIN_EXPORT html
+<figure style="max-width: 74ch; margin: 2rem auto;">
+  <div style="display: flex; max-width: 650px; margin: 0 auto;
+              gap: 8px; align-items: flex-start;">
+    <a href="../../assets/2026_polly_pocket_pinecil.jpg"
+       target="_blank" rel="noopener noreferrer"
+       style="flex: 1; min-width: 0;">
+      <img src="../../assets/2026_polly_pocket_pinecil.jpg"
+           alt="A transparent Pinecil soldering iron with a small doll visible inside, resting on the pink Polly Pocket suitcase"
+           loading="lazy"
+           style="display: block; width: 100%; height: auto;">
+    </a>
+    <a href="../../assets/2026_polly_pocket_side_table.jpg"
+       target="_blank" rel="noopener noreferrer"
+       style="flex: 1; min-width: 0;">
+      <img src="../../assets/2026_polly_pocket_side_table.jpg"
+           alt="A waffle resting on top of the closed pink Polly Pocket suitcase under purple conference lighting"
+           loading="lazy"
+           style="display: block; width: 100%; height: auto;">
+    </a>
+  </div>
+  <figcaption><span class="figure-number">Figure 7: </span>Polly has acquired a new profession (left). Also, photographic evidence of the side-table functionality (right).</figcaption>
+</figure>
+#+END_EXPORT
+
+*** A statement piece, quite literally
+
+In a fit of overwhelming AI frustration, I built a statement choker from an LTP-305G display that I once acquired for a cyberpunk DnD campaign years ago. Fear not, I'll spare you yet another rage blog post on genAI; the internet has enough of these already, and I have nothing to add that hasn't been said yet.
+
+But sometime in the summer, I got so frustrated by countless messages about how I could optimise and automate my hobby with AI. Which seems so absurd: would you message someone who enjoys hiking to tell them they could optimise their hobby by taking the chairlift? The process is very much part of the fun, Josh. (Then again, I feel there most definitely are people doing exactly this with hiking...)
+
+Anyways, I decided to build something as unoptimised as possible, and that's how this somewhat un-wearable wearable project was born from a green plastic bottle and an LTP-305G. It uses an ATtiny84 for the animations, and I wrote the code in AVR assembly because, well, I enjoy the goddamn process and I hadn't done this in a while ("fun" fact: when I searched for AVR assembly tutorials in German, I got served my past self's badly aged puns among the first hits).
+
+#+BEGIN_EXPORT html
+<figure style="max-width: 74ch; margin: 2rem auto;">
+  <div style="display: flex; max-width: 650px; margin: 0 auto;
+              gap: 8px; align-items: flex-start;">
+    <a href="../../assets/2026_choker_parts.jpg"
+       target="_blank" rel="noopener noreferrer"
+       style="flex: 1; min-width: 0;">
+      <img src="../../assets/2026_choker_parts.jpg"
+           alt="Soldering equipment, a breadboard, electronic components, hand tools and a green plastic water bottle laid out on a pink cutting mat"
+           loading="lazy"
+           style="display: block; width: 100%; height: auto;">
+    </a>
+    <a href="../../assets/2026_choker_case.jpg"
+       target="_blank" rel="noopener noreferrer"
+       style="flex: 1; min-width: 0;">
+      <img src="../../assets/2026_choker_case.jpg"
+           alt="The finished green transparent plastic enclosure with the small green LED dot-matrix display illuminated"
+           loading="lazy"
+           style="display: block; width: 100%; height: auto;">
+    </a>
+  </div>
+  <figcaption><span class="figure-number">Figure 8: </span>The ingredients for a somewhat un-wearable wearable (left) and the finished little contraption (right).</figcaption>
+</figure>
+#+END_EXPORT
+
+#+BEGIN_EXPORT html
+<figure style="margin: 2em auto; text-align: center;">
+  <video controls playsinline preload="none"
+         style="display: block; width: 100%; max-width: 240px; height: auto; margin: 0 auto;">
+    <source src="../../assets/2026_choker_breadboard.mp4" type="video/mp4">
+    Your browser does not support embedded video. <a href="../../assets/2026_choker_breadboard.mp4">Watch the breadboard demonstration.</a>
+  </video>
+  <figcaption><span class="figure-number">Figure 9: </span>The breadboard prototype.</figcaption>
+</figure>
+#+END_EXPORT
+
+#+BEGIN_EXPORT html
+<figure style="margin: 2em auto; text-align: center;">
+  <video controls playsinline preload="none"
+         style="display: block; width: 100%; max-width: 240px; height: auto; margin: 0 auto;">
+    <source src="../../assets/2026_choker_perfboard.mp4" type="video/mp4">
+    Your browser does not support embedded video. <a href="../../assets/2026_choker_perfboard.mp4">Watch the perfboard demonstration.</a>
+  </video>
+  <figcaption><span class="figure-number">Figure 10: </span>The choker circuit on perfboard.</figcaption>
+</figure>
+#+END_EXPORT
+
+#+BEGIN_EXPORT html
+<figure style="margin: 2em auto; text-align: center;">
+  <video controls playsinline preload="none"
+         style="display: block; width: 100%; max-width: 240px; height: auto; margin: 0 auto;">
+    <source src="../../assets/2026_choker_case.mp4" type="video/mp4">
+    Your browser does not support embedded video. <a href="../../assets/2026_choker_case.mp4">Watch the choker demonstration.</a>
+  </video>
+  <figcaption><span class="figure-number">Figure 11: </span>The finished choker in its green plastic enclosure.</figcaption>
+</figure>
+#+END_EXPORT
+
+*** Geography with a hot glue gun
+
+My passion for DnD doesn't just influence my electronics projects; it also works the other way round. So I'd also like to show off some of my terrain builds.
+
+And against all odds, it's been a lovely DnD year for me. I say "against all odds" because, to be honest, I don't think I've ever struggled as much with DMing as I did this year. And more than once, I was very close to just quitting. You always carry a lot of unspoken responsibility and do tons of invisible labour as the DM. Sometimes the most exhausting aspect of running a DnD campaign has surprisingly little to do with preparing a DnD campaign. And for a while, I seriously questioned whether the clickity-clacky math rocks and imaginary wizards were worth the responsibility and despair that occasionally come with DMing.
+
+My players are a genuinely lovely set of people. And looking back at the wonderful sessions and little worlds we created together this year, I'm so very glad I didn't quit. We played under the full moon, we had our (by now almost traditional) sleepover, there was an actual real-life sword fight in my living room, a Halloween one-shot and even an excursion to a fantasy festival. Totally worth the occasional existential dread.
+
+#+BEGIN_EXPORT html
+<figure style="max-width: 74ch; margin: 2rem auto;">
+  <div style="display: flex; max-width: 650px; margin: 0 auto;
+              gap: 8px; align-items: flex-start;">
+    <a href="../../assets/2026_dnd_ship_parts.jpg"
+       target="_blank" rel="noopener noreferrer"
+       style="flex: 1; min-width: 0;">
+      <img src="../../assets/2026_dnd_ship_parts.jpg"
+           alt="Unpainted white printed sections of a miniature sailing ship laid out before assembly"
+           loading="lazy"
+           style="display: block; width: 100%; height: auto;">
+    </a>
+    <a href="../../assets/2026_dnd_ship_done.jpg"
+       target="_blank" rel="noopener noreferrer"
+       style="flex: 1; min-width: 0;">
+      <img src="../../assets/2026_dnd_ship_done.jpg"
+           alt="A finished intricately painted miniature sailing ship with dark green sails and rigging on a workbench"
+           loading="lazy"
+           style="display: block; width: 100%; height: auto;">
+    </a>
+  </div>
+  <figcaption><span class="figure-number">Figure 12: </span>Some light maritime engineering: the unpainted ship parts (left) and the finished ship (right).</figcaption>
+</figure>
+#+END_EXPORT
+
+#+BEGIN_EXPORT html
+<figure style="margin: 2em auto; text-align: center;">
+  <video controls playsinline preload="none"
+         style="display: block; width: 100%; max-width: 240px; height: auto; margin: 0 auto;">
+    <source src="../../assets/2026_dnd_ship.mp4" type="video/mp4">
+    Your browser does not support embedded video. <a href="../../assets/2026_dnd_ship.mp4">Watch the ship demonstration.</a>
+  </video>
+  <figcaption><span class="figure-number">Figure 13: </span>A little look at the ship.</figcaption>
+</figure>
+#+END_EXPORT
+
+#+BEGIN_EXPORT html
+<figure style="max-width: 74ch; margin: 2rem auto;">
+  <div style="display: flex; max-width: 650px; margin: 0 auto;
+              gap: 8px; align-items: flex-start;">
+    <a href="../../assets/2026_dnd_hut.jpg"
+       target="_blank" rel="noopener noreferrer"
+       style="flex: 1; min-width: 0;">
+      <img src="../../assets/2026_dnd_hut.jpg"
+           alt="A miniature wooden hut standing on chicken legs amid miniature woodland terrain, with warm light visible in its windows"
+           loading="lazy"
+           style="display: block; width: 100%; height: auto;">
+    </a>
+    <a href="../../assets/2026_dnd_pillar_process.jpg"
+       target="_blank" rel="noopener noreferrer"
+       style="flex: 1; min-width: 0;">
+      <img src="../../assets/2026_dnd_pillar_process.jpg"
+           alt="An unfinished rock-like pillar carved from pieces of blue foam surrounding a glass plasma globe"
+           loading="lazy"
+           style="display: block; width: 100%; height: auto;">
+    </a>
+  </div>
+  <figcaption><span class="figure-number">Figure 14: </span>A little chicken-legged hut (left) and some foam-based terraforming around a plasma globe (right).</figcaption>
+</figure>
+#+END_EXPORT
+
+#+BEGIN_EXPORT html
+<figure style="margin: 2em auto; text-align: center;">
+  <video controls playsinline preload="none"
+         style="display: block; width: 100%; max-width: 240px; height: auto; margin: 0 auto;">
+    <source src="../../assets/2026_dnd_pillar.mp4" type="video/mp4">
+    Your browser does not support embedded video. <a href="../../assets/2026_dnd_pillar.mp4">Watch the pillar demonstration.</a>
+  </video>
+  <figcaption><span class="figure-number">Figure 15: </span>The plasma-globe pillar.</figcaption>
+</figure>
+#+END_EXPORT
+
+*** A Virtual World for Real People (probably)
+
+Some of you may remember that dystopian tale of the dead internet from a few years ago. And well, in 2026, we've almost achieved it: many pages are by AI, for AI or everything in between.
+
+So I decided to build a little playground for humans (or bots sufficiently good at passing as such) on my website: I painted a little pixel world that looks like my parents' garden and my little hobby trailer there (and my living room), turned it into WorkAdventure maps and hid it somewhere on this website.
+
+#+BEGIN_EXPORT html
+<figure style="max-width: 74ch; margin: 2rem auto;">
+  <div style="display: flex; max-width: 650px; margin: 0 auto;
+              gap: 8px; align-items: flex-start;">
+    <a href="../../assets/2062_pixel_world_trailer.jpg"
+       target="_blank" rel="noopener noreferrer"
+       style="flex: 1; min-width: 0;">
+      <img src="../../assets/2062_pixel_world_trailer.jpg"
+           alt="Pixel-art garden with a blue hobby trailer, trees, a bench and a small red-haired player avatar"
+           loading="lazy"
+           style="display: block; width: 100%; height: auto;">
+    </a>
+    <a href="../../assets/2026_pixel_world_living_room.jpg"
+       target="_blank" rel="noopener noreferrer"
+       style="flex: 1; min-width: 0;">
+      <img src="../../assets/2026_pixel_world_living_room.jpg"
+           alt="A pixel-art living room with a large bookshelf, a sofa, a laptop, bottles and two cats"
+           loading="lazy"
+           style="display: block; width: 100%; height: auto;">
+    </a>
+  </div>
+  <figcaption><span class="figure-number">Figure 16: </span>My little pixel hobby trailer (left) and living room (right).</figcaption>
+</figure>
+#+END_EXPORT
+
+WorkAdventure is some sort of online multiplayer pixel world (you may remember it from lockdown times), and theoretically, you can meet other people in there. I also hid a guestbook and a DnD text adventure about hospitality and labour laws within this pixel world.
+
+So far, I only have evidence of one person having found it, and I have not yet decided whether this means I hid it too well or not well enough ;)
+
+#+BEGIN_EXPORT html
+<figure style="margin: 2em auto; text-align: center;">
+  <a href="../../assets/2026_pixel_world.jpg" target="_blank" rel="noopener noreferrer">
+    <img src="../../assets/2026_pixel_world.jpg"
+         alt="A small red-haired pixel-art avatar surrounded by larger-than-life pastel mushrooms on a dark teal landscape"
+         loading="lazy"
+         style="display: block; width: 100%; max-width: 650px; height: auto; margin: 0 auto;">
+  </a>
+  <figcaption><span class="figure-number">Figure 17: </span>A little corner of the pixel world.</figcaption>
+</figure>
+#+END_EXPORT
+
+*** Hardware for the lactose tolerant
+
+The last project will probably never make it into a dedicated post because it was made for precisely one person: the most cheese-compatible person I know.
+
+It's a small PCB that's meant to resemble a piece of blue cheese, with blue LEDs for the mould, and it functions as a keychain: you need two of them, and thanks to a Hall-effect switch and magnets, they only light up when they're close to each other (or when another strong magnet is close, but shhhh). To provide sufficient voltage for the blue LEDs even from a single CR2032, I also included a boost converter.
+
+#+BEGIN_EXPORT html
+<figure style="max-width: 74ch; margin: 2rem auto;">
+  <div style="display: flex; max-width: 650px; margin: 0 auto;
+              gap: 8px; align-items: flex-start;">
+    <a href="../../assets/2026_cheese_board.jpg"
+       target="_blank" rel="noopener noreferrer"
+       style="flex: 1; min-width: 0;">
+      <img src="../../assets/2026_cheese_board.jpg"
+           alt="A cheese-shaped circuit board keychain presented on a wooden cheese board with cheese knives, cheese-shaped dice and checked cloth"
+           loading="lazy"
+           style="display: block; width: 100%; height: auto;">
+    </a>
+    <a href="../../assets/2026_cheees_lightup.jpg"
+       target="_blank" rel="noopener noreferrer"
+       style="flex: 1; min-width: 0;">
+      <img src="../../assets/2026_cheees_lightup.jpg"
+           alt="Two complementary blue-cheese-shaped circuit board keychains with their bright blue LEDs illuminated next to each other"
+           loading="lazy"
+           style="display: block; width: 100%; height: auto;">
+    </a>
+  </div>
+  <figcaption><span class="figure-number">Figure 18: </span>A little cheese-themed gift (left) and the two pieces of electronic blue cheese in action (right).</figcaption>
+</figure>
+#+END_EXPORT
+
+#+BEGIN_EXPORT html
+<figure style="margin: 2em auto; text-align: center;">
+  <video controls playsinline preload="none"
+         style="display: block; width: 100%; max-width: 240px; height: auto; margin: 0 auto;">
+    <source src="../../assets/2026_cheese.mp4" type="video/mp4">
+    Your browser does not support embedded video. <a href="../../assets/2026_cheese.mp4">Watch the cheese demonstration.</a>
+  </video>
+  <figcaption><span class="figure-number">Figure 19: </span>A little electronic cheese demonstration.</figcaption>
+</figure>
+#+END_EXPORT
+
+On the back of the board are some cheesy quotes and a truly awful cheese poem I've written. I won't show you, though; I'll leave it up to your imagination ;)
+
+It's basically my attempt at a handmade, personal gift that's (hopefully) nice for someone who's not particularly interested in electronics, too.
+In fact, it made the recipient cry, but I was informed that humans sometimes leak facial fluids positively.
+
+** Of Chaos and Connection
+
+2026 really made me realise a few things about what I enjoy about creating and sharing things. For a change, I won't go into too much depth here (I hope), but it comes down to this:
+
+Creating stuff is not just a manifestation of my personal excitement and wonder or my way of engaging with my passions. It's also my way of connecting with other people. When I look at someone's creation, it feels a bit as if their perspective, how they perceive things, becomes legible to me. This sense of "oh, that's a clever turn" or "I would never have thought of this". And sometimes also this spark of recognition when something echoes the same weird windings your own brain makes. And with my own creations, I hope that at least a few people get the same sensations.
+
+Over the last few years, it has also turned into my way of expressing my care and appreciation: some people knit homemade sweaters for their loved ones, bake a birthday cake or build a birdhouse. I now build highly personalised PCBs and hide silly messages in firmware. Liebe.
+
+The unexpected attention the PinkPad received also taught me a few lessons about why I share things and what I enjoy (or don't enjoy) about it. And I actually have a really nice comparison here. It's not from me, and I can't remember who said it, so if it's yours, feel free to claim the copyright ;)
+
+*I don't want a stage, I want to invite people into my workshop.*
+
+To take the PinkPad as an example: I am not exaggerating, and I don't mean this to brag, it was really just a coincidence that the PinkPad fitted into a broader trend (or, as I prefer to call it, movement) this year, and there were some weeks when my inbox was overflowing with requests from mainstream media.
+
+And I was panicking. And simultaneously so confused about where that panic came from. After all, like most people building stuff, I love yapping about said stuff. So shouldn't I be delighted about the attention? It took me a bit to realise that I do enjoy the side effects of that attention:
+
+I enjoy the aforementioned yapping, I enjoy the conversations that happen because people see what I build, and I enjoy that feeling of connection when someone else shares in your excitement about some weird shit. But I don't enjoy attention for the sake of attention or being "perceived" instead of my projects. So one of my future goals is to strike the right balance here: enough visibility to find connection, but saying no to PinkPad-level escalations.
+
+And this leads me to the thing I enjoy most about sharing: when my chaos inspires more chaos in the world. I don't have the words for the joy it brings me when someone messages me to say that they saw one of my projects and built their own thing.
+
+Back in the very beginning, when I started sharing things online, I was hoping that being visible as a woman in tech would help more girls and women to see themselves in the field. That's also why I'm still sharing on platforms like Instagram despite my hatred for Big Tech. With all its dystopian disadvantages, it's a way to be visible to people outside of the tech bubble (not to mention that I still don't think platform regulation is an individual's task but the duty of lawmakers, but I'm drifting from the topic).
+
+Now that I'm older, my motivations have shifted slightly: of course, I'd still love to see more girls and women going into engineering. But tech is so much more than just a profession. Tech is a creative medium; creating with it is a form of expression and art. I'd even go as far as to say it's political and a tiny act of rebellion to create your very own bespoke things. Oof, that was a lot. Most importantly, it's fun, really. And if someone looks at my messy pics and questionable write-ups here and decides "fuck, if even that mess still works in the end, I can do it, too", I'd be very happy.
+
+With this, I wish you a Hacky New Year!
+
+(and so much for not going into too much depth).
